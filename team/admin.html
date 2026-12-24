@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com 'sha256-yZt4GU1LVmxBPk/OOlSV2SH8ZaJTL/96RZ2+niZKKms=' 'sha256-SwJmpu7s2llph93nQC3R1Y8CiFJF6sJWp/5jEOwjoo8=' 'sha256-Cr1uLpvV9BrjDfyGRHylE0Ht42lA0E/as+JrXymqfIk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://www.gstatic.com https://www.google.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com; frame-src https://joy-boy-agency.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com 'sha256-yZt4GU1LVmxBPk/OOlSV2SH8ZaJTL/96RZ2+niZKKms=' 'sha256-SwJmpu7s2llph93nQC3R1Y8CiFJF6sJWp/5jEOwjoo8=' 'sha256-nmtmMqhyFg6wjIhouphKKIWforctltE3vE1V4FfYVZo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://www.gstatic.com https://www.google.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com; frame-src https://joy-boy-agency.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <title>Joy Boy Agency — Team admin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com"><link rel="preconnect" href="https://identitytoolkit.googleapis.com"><link rel="preconnect" href="https://securetoken.googleapis.com">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="portal.css?v=202610261038">
-<script src="firebase-config.js?v=202610261038"></script>
+<link rel="stylesheet" href="portal.css?v=202612240841">
+<script src="firebase-config.js?v=202612240841"></script>
 <script>window.JB_ADMIN_PAGE = true;</script>
 <script>
 (function(){
@@ -93,7 +93,7 @@
     <div id="v-guests" hidden>
       <div class="toolbar">
         <input class="in" type="month" id="g-month"><select class="in" id="g-hotel"><option value="">All hotels</option></select>
-        <span style="flex:1"></span><button class="btn ghost small" id="g-refresh" type="button">Refresh</button>
+        <span style="flex:1"></span><button class="btn small" id="g-sum" type="button">✨ Summarize</button><button class="btn ghost small" id="g-refresh" type="button">Refresh</button>
       </div>
       <div class="stats" id="g-stats"></div>
       <div class="todaygrid">
@@ -108,6 +108,12 @@
           <p class="hint" id="qr-link" style="word-break:break-all"></p>
           <div class="actions"><button class="btn small" id="qr-print" type="button">Print</button><button class="btn ghost small" id="qr-copy" type="button">Copy the link</button></div>
         </div>
+      </div>
+      <div class="card" id="g-summary" hidden style="margin-bottom:14px">
+        <h2>Summary</h2>
+        <div id="g-sum-body" style="margin-top:10px"></div>
+        <div class="actions" style="margin-top:12px"><button class="btn small" id="g-sum-copy" type="button">Copy summary</button><button class="btn ghost small" id="g-sum-wa" type="button">Send on WhatsApp</button><button class="btn ghost small" id="g-sum-ai" type="button">Copy comments for AI</button></div>
+        <p class="hint" style="margin-top:8px">Built on this page from the ratings and comments shown above (the month and hotel you picked). Nothing leaves the portal. "Copy comments for AI" copies the comments with a ready question, to paste into Claude for a deeper read.</p>
       </div>
       <h3 class="sub" style="margin-top:6px">What they wrote</h3>
       <div class="feedlist" id="g-list"></div>
@@ -405,7 +411,7 @@
 
 <script type="module">
 if (top !== self) { try { top.location = self.location; } catch (e) { document.body.hidden = true; } }
-import { initBackend, DEMO, isAdminEmail, isAdminUser, ADMINS, SKILLS, LANGS, age, toast, esc, completeness, waNumber, dayKey, hhmm, addDays, parseLatLng, attStatus, ATT_LABEL, ATT_OVERRIDES, attLabel, fenceDistM, fenceTolM, fenceProblem, toMin, hotelShifts, hotelSpots, slug, plannedSpot, shiftStatus, dayStatus, dayLabel, SHIFT_KEYS, SHIFT_DECISIONS, taskId, sortTasks, programmeText, money, monthKey, monthRange, salesItems, commissionOf, payrollCompute, ADJ_LABEL, CURRENCY, CURRENCIES, netText, scheduledShifts, rosterEntry, weekStart, dayLabelShort, sumByCur, moneyMap, saleAmounts, saleCommissions, sumMaps, commissionMap, unitsMap, itemPriceText, normItem, fromCairo, currentShift, pushState, PROPOSAL_INCLUDED, PROPOSAL_PROGRAMME, PROPOSAL_PER, proposalToken, proposalUrl, proposalPublic, proposalText, newHotelCode, CODE_EVERY_S, ROLL_WINDOW_MIN, rollId, rollState, distText, accText, firstWord, isOutside, guestItems, signupCount, contractHtml, printContract } from "./portal.js?v=202610261038";
+import { initBackend, DEMO, isAdminEmail, isAdminUser, ADMINS, SKILLS, LANGS, age, toast, esc, completeness, waNumber, dayKey, hhmm, addDays, parseLatLng, attStatus, ATT_LABEL, ATT_OVERRIDES, attLabel, fenceDistM, fenceTolM, fenceProblem, toMin, hotelShifts, hotelSpots, slug, plannedSpot, shiftStatus, dayStatus, dayLabel, SHIFT_KEYS, SHIFT_DECISIONS, taskId, sortTasks, programmeText, money, monthKey, monthRange, salesItems, commissionOf, payrollCompute, ADJ_LABEL, CURRENCY, CURRENCIES, netText, scheduledShifts, rosterEntry, weekStart, dayLabelShort, sumByCur, moneyMap, saleAmounts, saleCommissions, sumMaps, commissionMap, unitsMap, itemPriceText, normItem, fromCairo, currentShift, pushState, PROPOSAL_INCLUDED, PROPOSAL_PROGRAMME, PROPOSAL_PER, proposalToken, proposalUrl, proposalPublic, proposalText, newHotelCode, CODE_EVERY_S, ROLL_WINDOW_MIN, rollId, rollState, distText, accText, firstWord, isOutside, guestItems, signupCount, contractHtml, printContract } from "./portal.js?v=202612240841";
 const $ = id => document.getElementById(id), show = (id, on = true) => $(id).hidden = !on;
 const err = m => { $("err").textContent = m || ""; show("err", !!m); };
 show("demo-banner", DEMO);
@@ -1447,6 +1453,74 @@ function paintGuests(){
     || `<p class="hint">Nothing yet this month.</p>`;
   $("g-list").querySelectorAll("[data-fdel]").forEach(b => b.onclick = async () => { if (!confirm("Delete this rating?")) return; try { await be.deleteFeedback(b.dataset.fdel); toast("Deleted"); loadGuests(); } catch (ex) { toast("Could not delete: " + (ex.message || ex)); } });
 }
+/* guest summary: themes, what to keep, what to fix — computed here from the ratings and comments on screen */
+const G_THEMES = [
+  ["The animation team", /animat|team|staff|entertain|animateur|unterhalt|intrattenit|\bguys\b|\bcrew\b/i],
+  ["The shows", /\bshows?\b|\bnight\b|theat|perform|dance|danc|abend|vorstellung|spettacol|serata/i],
+  ["Kids club & mini disco", /\bkids?\b|child|mini ?disco|\bclub\b|kinder|bambin|ragazz/i],
+  ["Music & DJ", /\bdj\b|music|musik|musica|party|disco/i],
+  ["Food", /\bfood\b|dinner|lunch|breakfast|buffet|restaurant|meal|essen|cibo|cena|colazione|frühstück|fruhstuck|abendessen/i],
+  ["Drinks & bars", /\bbar\b|drink|cocktail|getränk|getrank|bevand/i],
+  ["Rooms", /\brooms?\b|bed|bath|zimmer|camera|stanza|aircon|\bac\b/i],
+  ["Cleanliness", /clean|dirty|sauber|schmutz|pulit|sporc|smell|geruch/i],
+  ["Pool & beach", /pool|beach|sea\b|snorkel|strand|spiaggia|piscina|reef|riff/i],
+  ["Service & reception", /service|reception|check.?in|waiter|staff service|rezeption|personal|servizio|slow|langsam|lento|wait/i],
+  ["Atmosphere & fun", /atmos|fun\b|great time|enjoy|spaß|spass|stimmung|divert|atmosfera/i],
+  ["Value & price", /value|price|money|expens|preis|prezzo|costo|prezzi/i]
+];
+const G_NEG = /bad|poor|worst|dirty|slow|cold|rude|broken|noisy|loud|boring|disappoint|problem|complain|never|not |no |schlecht|schmutzig|laut|langweil|nicht|kein|male|brutto|sporco|lento|non /i;
+function guestSummary(rows){
+  const n = rows.length; if (!n) return null;
+  const rate = r => +r.rating || 0, avg = list => list.length ? list.reduce((a, r) => a + rate(r), 0) / list.length : 0;
+  const happy = rows.filter(r => rate(r) >= 4), mid = rows.filter(r => rate(r) === 3), low = rows.filter(r => rate(r) <= 2 && rate(r) > 0);
+  const withC = rows.filter(r => (r.comment || "").trim());
+  const themes = G_THEMES.map(([name, re]) => {
+    const hit = withC.filter(r => re.test(r.comment));
+    return { name, pos: hit.filter(r => rate(r) >= 4), neg: hit.filter(r => rate(r) <= 3 && (rate(r) <= 2 || G_NEG.test(r.comment))), all: hit };
+  });
+  const loved = themes.filter(t => t.pos.length).sort((a, b) => b.pos.length - a.pos.length).slice(0, 4);
+  const fix = themes.filter(t => t.neg.length).sort((a, b) => b.neg.length - a.neg.length).slice(0, 4);
+  const byStaff = {}; rows.forEach(r => { if (r.staffUid) (byStaff[r.staffUid] = byStaff[r.staffUid] || []).push(r); });
+  const people = Object.keys(byStaff).map(u => ({ name: staffName(u), n: byStaff[u].length, a: avg(byStaff[u]) })).filter(x => x.n >= 2).sort((a, b) => b.a - a.a || b.n - a.n).slice(0, 3);
+  const best = happy.filter(r => (r.comment || "").trim().length > 25).sort((a, b) => b.comment.length - a.comment.length).slice(0, 2);
+  const langs = {}; rows.forEach(r => { const l = String(r.lang || "?").toUpperCase(); langs[l] = (langs[l] || 0) + 1; });
+  return { n, avg: avg(rows), pct: Math.round(happy.length * 100 / n), mid: mid.length, low, withC: withC.length, loved, fix, people, best, langs };
+}
+const gShort = (t, m = 140) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > m ? t.slice(0, m - 1) + "…" : t; };
+function guestSummaryText(S, label){
+  const L = [`Guest feedback — ${label}`, `${S.n} ratings · average ${S.avg.toFixed(1)} ★ · ${S.pct}% gave 4–5 stars · ${S.withC} with a comment`, ""];
+  L.push("Guests liked:"); (S.loved.length ? S.loved.map(t => `• ${t.name} (${t.pos.length} happy comment${t.pos.length > 1 ? "s" : ""})`) : ["• not enough comments to see a pattern yet"]).forEach(x => L.push(x));
+  L.push("", "To look at:"); (S.fix.length ? S.fix.map(t => `• ${t.name} (${t.neg.length} comment${t.neg.length > 1 ? "s" : ""} with a problem)`) : ["• no repeated complaint"]).forEach(x => L.push(x));
+  if (S.low.length){ L.push("", `Low ratings (1–2 ★): ${S.low.length}`); S.low.slice(0, 5).forEach(r => L.push(`• ${r.rating}★ ${r.date}${r.staffUid ? " · " + staffName(r.staffUid) : ""}${(r.comment || "").trim() ? " — “" + gShort(r.comment, 160) + "”" : ""}`)); }
+  if (S.people.length){ L.push("", "Most named, best rated:"); S.people.forEach(x => L.push(`• ${x.name} — ${x.a.toFixed(1)} ★ (${x.n} ratings)`)); }
+  if (S.best.length){ L.push("", "Guest words:"); S.best.forEach(r => L.push(`“${gShort(r.comment, 200)}”${r.guestName ? " — " + r.guestName : ""}`)); }
+  return L.join("\n");
+}
+function guestSummaryHtml(S){
+  const li = a => a.length ? `<ul style="margin:6px 0 0 18px;line-height:1.6">${a.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  const quote = (t, r) => { const c = (r.comment || "").trim(); return c ? ` <small class="hint">“${esc(gShort(c, 90))}”</small>` : ""; };
+  return `<p><b>${S.n}</b> ratings · average <b>${S.avg.toFixed(1)} ★</b> · <b>${S.pct}%</b> gave 4–5 stars · ${S.withC} comments</p>
+  <h3 class="sub" style="margin-top:12px">Guests liked</h3>${li(S.loved.length ? S.loved.map(t => `<b>${esc(t.name)}</b> — ${t.pos.length} happy comment${t.pos.length > 1 ? "s" : ""}${quote(t, t.pos[0])}`) : ["Not enough comments yet to see a pattern."])}
+  <h3 class="sub" style="margin-top:12px">To look at</h3>${li(S.fix.length ? S.fix.map(t => `<b>${esc(t.name)}</b> — ${t.neg.length} comment${t.neg.length > 1 ? "s" : ""} with a problem${quote(t, t.neg[0])}`) : ["No repeated complaint."])}
+  ${S.low.length ? `<h3 class="sub" style="margin-top:12px">Low ratings (${S.low.length})</h3>${li(S.low.slice(0, 5).map(r => `${esc(String(r.rating))}★ · ${esc(r.date)}${r.staffUid ? " · " + esc(staffName(r.staffUid)) : ""}${(r.comment || "").trim() ? ` — “${esc(gShort(r.comment, 160))}”` : ""}`))}` : ""}
+  ${S.people.length ? `<h3 class="sub" style="margin-top:12px">Most named, best rated</h3>${li(S.people.map(x => `<b>${esc(x.name)}</b> — ${x.a.toFixed(1)} ★ (${x.n} ratings)`))}` : ""}
+  ${S.best.length ? `<h3 class="sub" style="margin-top:12px">Guest words</h3>${S.best.map(r => `<p class="fc">“${esc(gShort(r.comment, 200))}”${r.guestName ? ` <small class="hint">— ${esc(r.guestName)}</small>` : ""}</p>`).join("")}` : ""}
+  <p class="hint" style="margin-top:10px">Themes are found by keywords in English, German and Italian, so read the comments below for the full picture.</p>`;
+}
+let gSumText = "", gAiText = "";
+function gCurrentRows(){ const hf = $("g-hotel").value; return gRows.filter(r => !hf || r.hotelId === hf); }
+$("g-sum").addEventListener("click", () => {
+  const rows = gCurrentRows(), S = guestSummary(rows);
+  if (!S){ toast("No ratings to summarize in this view"); return; }
+  const hn = $("g-hotel").value ? ($("g-hotel").selectedOptions[0].textContent) : "all hotels", label = `${hn} · ${$("g-month").value || gFrom}`;
+  gSumText = guestSummaryText(S, label);
+  gAiText = `Here are the guest comments from ${label} (rating out of 5, date, comment). Please summarize: what guests loved, the repeated complaints, which staff are praised, and 3 things to fix first this week. Keep it short.\n\n` + rows.filter(r => (r.comment || "").trim()).map(r => `${r.rating}★ · ${r.date}${r.staffUid ? " · " + staffName(r.staffUid) : ""}: ${String(r.comment).replace(/\s+/g, " ").trim()}`).join("\n");
+  $("g-sum-body").innerHTML = guestSummaryHtml(S); show("g-summary", true); $("g-summary").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("g-sum-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(gSumText); toast("Summary copied"); } catch { toast("Could not copy"); } });
+$("g-sum-wa").addEventListener("click", () => { if (gSumText) window.open("https://wa.me/?text=" + encodeURIComponent(gSumText), "_blank", "noopener"); });
+$("g-sum-ai").addEventListener("click", async () => { try { await navigator.clipboard.writeText(gAiText); toast("Copied — paste it into Claude"); } catch { toast("Could not copy"); } });
+["g-month", "g-hotel", "g-refresh"].forEach(id => $(id).addEventListener(id === "g-refresh" ? "click" : "change", () => show("g-summary", false)));
 /* the printable code */
 function paintQrPickers(){
   const keep = $("qr-hotel").value;
@@ -1475,7 +1549,7 @@ async function drawQr(){
   const hid = $("qr-hotel").value; if (!hid){ $("qr-box").innerHTML = `<p class="hint">Pick a hotel first.</p>`; $("qr-link").textContent = ""; return; }
   const url = feedbackLink(); $("qr-link").textContent = url;
   try {
-    if (!qrLib){ await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "qr.js?v=202610261038"; s.onload = ok; s.onerror = () => no(new Error("could not load the QR maker")); document.head.appendChild(s); }); qrLib = window.qrcode; }
+    if (!qrLib){ await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "qr.js?v=202612240841"; s.onload = ok; s.onerror = () => no(new Error("could not load the QR maker")); document.head.appendChild(s); }); qrLib = window.qrcode; }
     const q = qrLib(0, "M"); q.addData(url); q.make();
     const who = $("qr-who").selectedOptions[0] ? $("qr-who").selectedOptions[0].textContent : "";
     const hotel = hotels.find(h => h.id === hid) || {};
